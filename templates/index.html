@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Info Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="glass-card hero">
+            <p class="tag">Smart Product Data Extractor</p>
+            <h1>ScrapeCart</h1>
+            <p class="description">
+                 Extract product names, prices, ratings, and availability from online catalog pages,
+                 then export the results as a CSV file.
+            </p>
+
+            <form method="POST" class="form-box">
+                <input type="url" name="url" value="{{ url }}" placeholder="Enter website URL" required>
+                <button type="submit">Extract Data</button>
+            </form>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            {% if products %}
+                <a href="{{ url_for('download_csv') }}" class="download-btn">Download CSV</a>
+            {% endif %}
+        </section>
+
+        {% if products %}
+        <section class="results">
+            <h2>Extracted Products</h2>
+
+            <div class="grid">
+                {% for product in products %}
+                <div class="glass-card product-card">
+                    <h3>{{ product.name }}</h3>
+                    <p><strong>Price:</strong> {{ product.price }}</p>
+                    <p><strong>Rating:</strong> {{ product.rating }} / 5</p>
+                    <p><strong>Status:</strong> {{ product.availability }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </main>
+</body>
+</html>
