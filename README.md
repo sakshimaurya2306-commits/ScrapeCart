@@ -86,9 +86,8 @@ product-scraper/
 │
 ├── static/
 │   └── style.css
-│
-└── tests/
-    └── test_scraper.py
+
+
 ```
 
 ## How It Works
@@ -170,3 +169,4 @@ Different real-world e-commerce websites have different HTML structures, so the 
 For this task, `books.toscrape.com` is used because it is a safe and legal practice website for web scraping.
 
 ## Author
+Sakshi Ramakabal Maurya B.Tech in Information Technology at K.j. Somaiya institute of technology
